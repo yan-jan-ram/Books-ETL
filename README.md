@@ -3,7 +3,7 @@
 ![Notebook](https://img.shields.io/badge/Environment-Jupyter-orange?logo=jupyter)
 ![Dataset](https://img.shields.io/badge/Dataset-CSV%20Files-purple)
 
-# 📚 Books ETL Pipeline (Python → Excel → MySQL)
+# Books ETL Pipeline (Python → Excel → MySQL)
 
 This project is a complete **ETL (Extract, Transform, Load)** pipeline built using **Python, Pandas, SQLAlchemy, and MySQL**.  
 It processes a large book-ratings dataset (1.4M+ records), cleans and transforms the data, creates a staging Excel file, and finally loads it into a MySQL database.
@@ -12,9 +12,9 @@ A full **logging system** is implemented to track each ETL step with timestamps.
 
 ---
 
-## 🚀 Workflow Overview
+## Workflow Overview
 
-### **1️⃣ Extract**
+### **Extract**
 - Reads **Books**, **Ratings**, and **Users** CSV files  
 - Handles:
   - Incorrect delimiters  
@@ -25,7 +25,7 @@ A full **logging system** is implemented to track each ETL step with timestamps.
 - Normalizes column names  
 - Reports file shapes
 
-### **2️⃣ Transform**
+### **Transform**
 Cleaning includes:
 
 #### **Books**
@@ -49,7 +49,7 @@ Cleaning includes:
 
 All cleaned data is written to a **staging Excel file**, automatically splitting sheets if a dataset exceeds Excel row limits.
 
-### **3️⃣ Load**
+### **Load**
 The final cleaned datasets are loaded into **MySQL tables**:
 
 | Sheet | Rows Loaded |
@@ -60,7 +60,7 @@ The final cleaned datasets are loaded into **MySQL tables**:
 
 ---
 
-## 🗂 Project Structure
+## Project Structure
 ```DAX
 Books-ETL/
 │
@@ -75,7 +75,7 @@ Books-ETL/
 └── README.md
 ```
 
-## 🧠 Key Features
+## Key Features
 
 #### ✔ Robust error-handled CSV extraction  
 #### ✔ Column-name normalization  
@@ -85,7 +85,7 @@ Books-ETL/
 #### ✔ MySQL bulk load using SQLAlchemy  
 #### ✔ Structured logging with timestamps  
 
-## 📝 Logging Example (etl_log.txt)
+## Logging Example (etl_log.txt)
 ```log
 [2025-12-10 18:21:01] ========= ETL JOB STARTED =========
 [2025-12-10 18:21:01] MySQL connection established successfully
@@ -100,7 +100,7 @@ Books-ETL/
 [2025-12-10 18:21:22] ========= ETL JOB COMPLETED =========
 ```
 
-## 🧮 Core ETL Code Snippet
+## Core ETL Code Snippet
 
 ### **Column Cleaning Function**
 ```python
@@ -145,7 +145,7 @@ def load_to_mysql(df, table):
     log_message(f"Loaded sheet '{table}' -> {df.shape[0]} rows")
 ```
 
-## 🛠 Technologies Used
+## Technologies Used
 
 - Python (Pandas, SQLAlchemy, OpenPyXL)
 - MySQL Workbench
@@ -154,7 +154,7 @@ def load_to_mysql(df, table):
 - Excel Staging Pipeline
 
 
-## 📌 Summary
+## Summary
 
 - This project demonstrates a real-world production-style ETL process, including:
 - Working with large datasets (1M+ rows)
